@@ -18,4 +18,4 @@ COPY . .
 EXPOSE 5000
 
 # Inicia o Gunicorn usando a configuração existente
-CMD ["gunicorn", "--config", "gunicorn.conf.py", "app:app"]
+CMD ["sh", "-c", "python preparar_dados.py && gunicorn --config gunicorn.conf.py app:app"]
