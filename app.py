@@ -8,6 +8,17 @@ load_dotenv()
 
 try:
     conn = psycopg2.connect(os.getenv("DATABASE_URL"))
+
+    cursor = conn.cursor()
+
+    with open("APOSENTADOS_072026_limpo.csv", "r", encoding="WIN1252") as f:
+        cursor.copy_expert("COPY aposentados FROM STDIN WITH (FORMAT csv, DELIMITER ';', HEADER FALSE)", f)
+    conn.commit()
+
+    with open("CARREIRA_072026_limpo.csv", "r", encoding="WIN1252") as f:
+        cursor.copy_expert("COPY carreira FROM STDIN WITH (FORMAT csv, DELIMITER ';', HEADER FALSE)", f)
+    conn.commit()
+
     print("Banco conectado!")
 
 except Exception as e:
