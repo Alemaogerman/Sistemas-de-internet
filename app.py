@@ -1,5 +1,6 @@
 from flask import Flask, redirect, url_for, render_template, request, jsonify
 import psycopg2
+import os
 from dotenv import load_dotenv
 
 app = Flask(__name__, template_folder="frontend/templates", static_folder="frontend/static")
