@@ -1,5 +1,12 @@
 from flask import Flask, redirect, url_for, render_template, request, jsonify
 import psycopg2
+import os
+from dotenv import load_dotenv
+
+caminho_env = os.path.join(os.path.dirname(__file__), ".env")
+load_dotenv(caminho_env)
+load_dotenv()
+
 
 # host = db-server 
 # port = 5432 ou 5433
@@ -10,13 +17,9 @@ import psycopg2
 app = Flask(__name__, template_folder="../frontend/templates", static_folder="../frontend/static")
 
 try:
-    conn = psycopg2.connect(host="db-server",
-                            port="5432",
-                            database="dados_governo",
-                            user="postgres",
-                            password="postgres")
+    conn = psycopg2.connect(os.getenv("DATABASE_URL"))
     
-    print("Banco de dados conectado")
+    print("Banco de dados conectado ao Neon")
 
 except Exception as e:
     print(f"Erro ao conectar o db {e}!")
