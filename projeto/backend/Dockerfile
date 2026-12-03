@@ -7,14 +7,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libpq-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# Instala as dependências
-COPY requirements.txt .
+COPY backend/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copia os arquivos do backend
-COPY . .
+COPY backend/ .
+
+COPY frontend/ /app/frontend/
 
 EXPOSE 5000
 
-# Inicia o Gunicorn usando a configuração existente
 CMD ["gunicorn", "--config", "gunicorn.conf.py", "app:app"]
