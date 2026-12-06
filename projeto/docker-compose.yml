@@ -23,7 +23,7 @@ services:
   # BACKEND FLASK
   backend:
     build:
-      context: ./Backend
+      context: ./backend
       dockerfile: Dockerfile
     ports:
       - "5000:5000"
